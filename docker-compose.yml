@@ -1,0 +1,24 @@
+services:
+    backend:
+        build: .
+        ports:
+            - "8000:8000"
+        environment:
+            - REDIS_HOST=redis
+            - REDIS_PORT=6379
+        depends_on:
+            - redis
+        volumes:
+            - .:/app # для разработки (hot-reload)
+        working_dir: /app
+        command: uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1 # замените на вашу команду запуска
+
+    redis:
+        image: redis:alpine
+        ports:
+            - "6379:6379"
+        volumes:
+            - redis_data:/data
+
+volumes:
+    redis_data:

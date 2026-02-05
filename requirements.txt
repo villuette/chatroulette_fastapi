@@ -1,0 +1,4 @@
+loguru
+redis[async]
+fastapi
+uvicorn
