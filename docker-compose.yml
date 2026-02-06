@@ -1,6 +1,9 @@
+volumes:
+    redis_data:
+
 services:
     backend:
-        build: .
+        build: ./backend
         ports:
             - "8000:8000"
         environment:
@@ -9,9 +12,9 @@ services:
         depends_on:
             - redis
         volumes:
-            - .:/app # для разработки (hot-reload)
+            - ./backend:/app # для разработки (hot-reload)
         working_dir: /app
-        command: uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1 # замените на вашу команду запуска
+        command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload # замените на вашу команду запуска
 
     redis:
         image: redis:alpine
@@ -20,5 +23,15 @@ services:
         volumes:
             - redis_data:/data
 
-volumes:
-    redis_data:
+    frontend:
+        build: ./frontend
+        ports:
+            - "5173:5173"
+        depends_on:
+            - backend
+        volumes:
+            - ./frontend:/frontend
+        working_dir: /frontend
+        environment:
+            - VITE_SIGNALING_URL=ws://host.docker.internal:8000/ws
+        command: npm run dev

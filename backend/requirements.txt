@@ -1,4 +1,4 @@
 loguru
 redis[async]
 fastapi
-uvicorn
+uvicorn[standard]
